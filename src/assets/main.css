@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* ───────── Design tokens ───────── */
+@theme {
+  /* Polices */
+  --font-display: 'Syne', sans-serif; /* titres larges */
+  --font-sans: 'Plus Jakarta Sans', sans-serif; /* texte */
+  --font-serif: 'DM Serif Display', serif; /* chiffres portfolio (+45M…) */
+
+  /* Marque */
+  --color-primary: #c00000; /* rouge principal */
+  --color-primary-dark: #8f0019; /* fin de dégradé */
+  --color-wine: #6e0f24; /* bordeaux (badges, icônes) */
+  --color-olive: #6b5700; /* labels, étoiles, accents */
+  --color-gold: #ffd978; /* boutons sur fond rouge */
+
+  /* Neutres chauds */
+  --color-cream: #fff7f4; /* fond de page */
+  --color-blush: #f9eeeb; /* cartes douces / sections */
+  --color-sand: #f1e6e3; /* footer, blocs secondaires */
+  --color-ink: #2b1b1b; /* texte principal */
+  --color-muted: #6b5b58; /* texte secondaire */
+
+  /* Formes */
+  --radius-card: 1.25rem;
+  --shadow-card: 0 6px 24px -8px rgb(110 15 36 / 0.12);
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight text-primary;
+  }
+  h1 {
+    @apply text-4xl leading-[1.1] md:text-6xl;
+  }
+  h2 {
+    @apply text-3xl leading-tight md:text-4xl;
+  }
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  /* titres sur fond rouge */
+  .on-dark h1,
+  .on-dark h2,
+  .on-dark h3 {
+    @apply text-white;
+  }
+}
+
+/* Classe de base partagée : doit être un @utility pour être @apply-able */
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full
+         px-5 py-2.5 text-sm font-semibold transition
+         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-6; }
+  .section { @apply py-16 md:py-24; }
+
+  /* Boutons */
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-dark; }
+  .btn-gold    { @apply btn bg-gold text-wine hover:brightness-95; }
+  .btn-ghost   { @apply btn border border-white/40 bg-white/10 text-white hover:bg-white/20; }
+  .btn-soft    { @apply btn bg-blush text-primary hover:bg-sand; }
+
+  /* Cartes (rounded-card et shadow-card viennent de @theme) */
+  .card      { @apply rounded-card bg-white p-6 shadow-card; }
+  .card-soft { @apply rounded-card bg-blush p-6; }
+  .card-red  { @apply rounded-card bg-linear-to-br from-primary to-primary-dark p-6 text-white shadow-card; }
+  .card-red h1, .card-red h2, .card-red h3 { @apply text-white; }
+
+  /* Petits éléments */
+  .eyebrow { @apply text-xs font-bold uppercase tracking-widest text-olive; }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium
+           text-ink transition hover:bg-blush;
+  }
+  .chip-active { @apply bg-primary text-white hover:bg-primary; }
+  .badge { @apply inline-flex rounded-full bg-gold/60 px-3 py-1 text-xs font-bold text-olive; }
+  .stat-number { @apply font-display text-3xl font-bold text-primary; }
+
+  /* Formulaires (simulateur) */
+  .field {
+    @apply w-full rounded-xl border border-sand bg-white px-4 py-3 text-sm
+           placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  /* Navigation */
+  .nav-link { @apply text-sm font-medium text-ink/80 transition hover:text-primary; }
+  .nav-link.router-link-exact-active { @apply font-semibold text-primary; }
+}
+
+/* ───────── Utilitaires du design ───────── */
+@utility bg-hero {
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgb(255 217 120 / 0.25), transparent 70%),
+    var(--color-cream);
+}
+@utility bg-brand {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
