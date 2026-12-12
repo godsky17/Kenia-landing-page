@@ -8,10 +8,10 @@ const route = useRoute()
 
 <template>
   <div class="flex min-h-screen flex-col">
-    <AppHeader :cta-label="route.meta.ctaLabel" :cta-to="route.meta.ctaTo" />
+    <AppHeader class="print:hidden" :cta-label="route.meta.ctaLabel" :cta-to="route.meta.ctaTo" />
     <main class="flex-1">
       <RouterView />
     </main>
-    <AppFooter />
+    <AppFooter class="print:hidden" />
   </div>
 </template>
